@@ -1,2 +1,2 @@
 #!/bin/sh
-gcc part1.c -o part1
+gcc core.c part1.c -o part1
