@@ -7,14 +7,16 @@
 #define K 3
 #define COUNT_MAP_OFFSET 100
 
+
+
 void insert_into_top_k(int *top_k, int *count_map, int n) {
-	int c = ++count_map[n-COUNT_MAP_OFFSET];
+	int c = count_map[n-COUNT_MAP_OFFSET];
 	if (c <= count_map[top_k[0]-COUNT_MAP_OFFSET]) return;
 	int found_self = 0;
 	int self = 0;
 	int pivot = 0;
 	for (int i = 0; i < K; i++) {
-		if (count_map[top_k[i]-COUNT_MAP_OFFSET] < c) {
+		if (count_map[top_k[i]-COUNT_MAP_OFFSET] == 0 || count_map[top_k[i]-COUNT_MAP_OFFSET] < c) {
 			pivot = i;
 		}
 		if (top_k[i] == n) {
@@ -49,7 +51,9 @@ int main() {
 			num_buf_idx = 0;
 			num_buf[NUM_LEN] = '\0';
 			
-			insert_into_top_k(top_k, count_map, atoi(num_buf));
+			int n = atoi(num_buf);
+			count_map[n-COUNT_MAP_OFFSET]++;
+			insert_into_top_k(top_k, count_map, n);
 		}
 	}
 
