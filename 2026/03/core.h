@@ -13,5 +13,6 @@ typedef struct {
 	size_t br;
 } square_t;
 
+void* memory_map(size_t);
 void init_grid(char **grid, size_t *grid_size);
 int square_is_tree(square_t *s, char *grid);
