@@ -1,5 +1,9 @@
 #include "core.h"
 
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/mman.h>
+
 void* memory_map(size_t len) {
     return mmap(NULL, len, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
 }
@@ -40,4 +44,8 @@ void init_grid(char **grid, size_t *grid_size) {
 	read_grid(*grid, *grid_size, fp);
 	
 	fclose(fp);
+}
+
+int square_is_tree(square_t *s, char *grid) {
+	return (grid[s->tl] == TREE && grid[s->tr] == TREE && grid[s->bl] == TREE && grid[s->br] == TREE);
 }

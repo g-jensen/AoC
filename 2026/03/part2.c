@@ -1,15 +1,6 @@
 #include "core.h"
 
-typedef struct {
-	size_t tl;
-	size_t tr;
-	size_t bl;
-	size_t br;
-} square_t;
-
-int square_is_tree(square_t *s, char *grid) {
-	return (grid[s->tl] == TREE && grid[s->tr] == TREE && grid[s->bl] == TREE && grid[s->br] == TREE);
-}
+#include <stdio.h>
 
 size_t count_tree_square_rotations(char *grid, size_t grid_size, square_t square) {
 	size_t squares = 0;

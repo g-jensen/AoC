@@ -1,19 +1,16 @@
 #include "core.h"
 
+#include <stdio.h>
+
 size_t count_squares(char* grid, size_t grid_size, size_t top_left) {
 	size_t squares = 0;
 	size_t col = top_left % grid_size;
-	
-	size_t top_right = top_left+1;
-	size_t bottom_left = top_left+grid_size;
-	size_t bottom_right = bottom_left+1;
-	while (top_right % grid_size > col && bottom_left < grid_size*grid_size) {
-		if (grid[top_left] == TREE && grid[top_right] == TREE && grid[bottom_left] == TREE && grid[bottom_right] == TREE) {
-			squares++;
-		}
-		top_right++;
-		bottom_left += grid_size;
-		bottom_right += grid_size+1;
+	square_t square = {.tl = top_left, .tr = top_left+1, .bl = top_left+grid_size, .br = top_left+grid_size+1};
+	while (square.tr % grid_size > col && square.bl < grid_size*grid_size) {
+		if (square_is_tree(&square, grid)) squares++;
+		square.tr++;
+		square.bl += grid_size;
+		square.br += grid_size+1;
 	}
 	return squares;
 }
