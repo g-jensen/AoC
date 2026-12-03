@@ -1,1 +1,2 @@
-*/part\d
+*/part*
+!*/part*.c
