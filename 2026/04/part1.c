@@ -21,9 +21,8 @@ int main() {
 				continue;
 			}
 			barcode_buf[barcode_buf_idx] = '\0';
+			total_instructions += min_instructions(barcode_buf, barcode_buf_idx, barcode_copy_buf);
 			barcode_buf_idx = 0;
-
-			total_instructions += min_instructions(barcode_buf, barcode_copy_buf);
 		}
 	}
 	fclose(fp);

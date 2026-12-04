@@ -19,13 +19,11 @@ int is_len_valid(int len, char *barcode, int barcode_len) {
 	return 1;
 }
 
-int min_instructions(char *barcode, char *barcode_copy_buf) {
-	int b_len;
-	for (b_len = 0; barcode[b_len] != '\0'; b_len++) barcode_copy_buf[b_len] = barcode[b_len];
-	barcode_copy_buf[b_len] = '\0';
+int min_instructions(char *barcode, int barcode_len, char *barcode_copy_buf) {
+	memcpy(barcode_copy_buf, barcode, sizeof(*barcode)*barcode_len);
 
 	int len;
-	for (len = 1; !is_len_valid(len, barcode, b_len); len++) {
+	for (len = 1; !is_len_valid(len, barcode, barcode_len); len++) {
 		memcpy(barcode, barcode_copy_buf, sizeof(*barcode)*len);
 	};
 	return len;

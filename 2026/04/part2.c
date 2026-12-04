@@ -26,10 +26,10 @@ int main() {
 	char read_buf[READ_BUF_SIZE];
 
 	FILE *fp = fopen("./input", "r");
-	size_t barcode_len = read_barcode_len(read_buf, fp);
+	int barcode_len = read_barcode_len(read_buf, fp);
 	char *barcode_buf = memory_map(sizeof(*barcode_buf)*barcode_len);
 	char *barcode_copy_buf = memory_map(sizeof(*barcode_copy_buf)*barcode_len);
-	size_t barcode_buf_idx = 0;
+	int barcode_buf_idx = 0;
 	
 	char c;
 	fseek(fp, 0, SEEK_SET);
@@ -40,7 +40,7 @@ int main() {
 		}
 	}
 	fclose(fp);
+	printf("%d\n", min_instructions(barcode_buf, barcode_buf_idx, barcode_copy_buf));
 	barcode_buf[barcode_buf_idx] = '\0';
 
-	printf("%d\n", min_instructions(barcode_buf, barcode_copy_buf));
 }
