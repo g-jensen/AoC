@@ -5,9 +5,9 @@
 int is_len_valid(int len, char *barcode, int barcode_len) {
 	if (len >= barcode_len) return 1;
 	for (int i = 0; i < len; i++) {
-		for (int k = len; i+k < barcode_len; k+=len) {
+		for (int k = i+len; k < barcode_len; k+=len) {
 			char c_i = barcode[i];
-			char c_k = barcode[i+k];
+			char c_k = barcode[k];
 			if (c_i != c_k && c_i != '?' && c_k != '?') {
 				return 0;
 			}
