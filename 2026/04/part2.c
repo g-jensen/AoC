@@ -25,7 +25,7 @@ size_t read_barcode_len(char *read_buf, FILE *fp) {
 int main() {
 	char read_buf[READ_BUF_SIZE];
 
-	FILE *fp = fopen("./input", "r");
+	FILE *fp = fopen("../inputs/04", "r");
 	int barcode_len = read_barcode_len(read_buf, fp);
 	char *barcode_buf = memory_map(sizeof(*barcode_buf)*barcode_len);
 	char *barcode_copy_buf = memory_map(sizeof(*barcode_copy_buf)*barcode_len);

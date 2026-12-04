@@ -33,7 +33,7 @@ void handle_top_k(int n) {
 }
 
 int main() {
-	FILE* fp = fopen("./input", "r");
+	FILE* fp = fopen("../inputs/01", "r");
 	char read_buf[READ_BUF_MAX];
 	char num_buf[NUM_LEN+1];
 	for (size_t i = 0; i < K; i++) top_k[i] = COUNT_MAP_MAX+COUNT_MAP_OFFSET-1;

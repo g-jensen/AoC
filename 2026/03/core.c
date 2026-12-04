@@ -35,7 +35,7 @@ int read_grid(char *grid, size_t grid_size, FILE *fp) {
 char read_buf[READ_BUF_SIZE];
 
 void init_grid(char **grid, size_t *grid_size) {
-	FILE *fp = fopen("./input", "r");
+	FILE *fp = fopen("../inputs/03", "r");
 	
 	*grid_size = read_grid_size(read_buf, fp);
 	fseek(fp, 0, SEEK_SET);

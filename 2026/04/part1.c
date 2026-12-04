@@ -11,7 +11,7 @@ int main() {
 	char barcode_buf[BARCODE_MAX_SIZE+1];
 	char barcode_copy_buf[BARCODE_MAX_SIZE+1];
 	int barcode_buf_idx = 0;
-	FILE *fp = fopen("./input", "r");
+	FILE *fp = fopen("../inputs/04", "r");
 	char c;
 	unsigned int total_instructions = 0;
 	while (fgets(read_buf, READ_BUF_SIZE, fp) != NULL) {

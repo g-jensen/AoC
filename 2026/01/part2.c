@@ -13,7 +13,7 @@ int main() {
 	for (size_t i = 0; i < K; i++) top_k[i] = COUNT_MAP_MAX+COUNT_MAP_OFFSET-1;
 	count_map[COUNT_MAP_MAX-1] = COUNT_MAP_MAX;
 	
-	FILE* fp = fopen("./input", "r");
+	FILE* fp = fopen("../inputs/01", "r");
 	read_nums(read_buf, num_buf, fp, inc_count_map);	
 	fclose(fp);
 

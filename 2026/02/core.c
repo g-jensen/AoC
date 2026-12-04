@@ -13,7 +13,7 @@ size_t waypoint_to_index(char waypoint) {
 }
 
 size_t read_waypoints(char *waypoints_buf) {
-	FILE *fp = fopen("./input", "r");
+	FILE *fp = fopen("../inputs/02", "r");
 	size_t length;
 	fseek(fp, 0, SEEK_END);
 	length = ftell(fp);
