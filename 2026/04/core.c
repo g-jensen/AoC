@@ -2,7 +2,7 @@
 
 #include <string.h>
 
-int does_len_pass(int len, char *barcode, int barcode_len) {
+int is_len_valid(int len, char *barcode, int barcode_len) {
 	if (len >= barcode_len) return 1;
 	for (int i = 0; i < len; i++) {
 		for (int k = len; i+k < barcode_len; k+=len) {
@@ -25,7 +25,7 @@ int min_instructions(char *barcode, char *barcode_copy_buf) {
 	barcode_copy_buf[i] = '\0';
 
 	int len;
-	for (len = 1; !does_len_pass(len, barcode, i); len++) {
+	for (len = 1; !is_len_valid(len, barcode, i); len++) {
 		memcpy(barcode, barcode_copy_buf, sizeof(*barcode)*len);
 	};
 	return len;
