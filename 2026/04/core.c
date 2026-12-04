@@ -40,7 +40,7 @@ int min_instructions(int8_t *barcode, int8_t *barcode_copy_buf) {
 
 	int len;
 	for (len = 1; !len_passes(len, barcode, i); len++) {
-		memcpy(barcode, barcode_copy_buf, sizeof(*barcode)*i);
+		memcpy(barcode, barcode_copy_buf, sizeof(*barcode)*len);
 	};
 	return len;
 }
