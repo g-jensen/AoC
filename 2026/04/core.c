@@ -5,26 +5,26 @@
 int is_len_valid(int len, char *barcode, int barcode_len) {
 	if (len >= barcode_len) return 1;
 	for (int i = 0; i < len; i++) {
+		char expected = '?';
+		char c_i = barcode[i];
+		if (c_i != '?') expected = c_i;
 		for (int k = i+len; k < barcode_len; k+=len) {
-			char c_i = barcode[i];
 			char c_k = barcode[k];
-			if (c_i != c_k && c_i != '?' && c_k != '?') {
-				return 0;
+			if (c_k == '?') continue;
+
+			if (expected == '?') {
+				expected = c_k;
+				continue;
 			}
-			if (c_i == '?' && c_k != '?') {
-				barcode[i] = c_k;
-			}
+
+			if (c_k != expected) return 0;
 		}
 	}
 	return 1;
 }
 
-int min_instructions(char *barcode, int barcode_len, char *barcode_copy_buf) {
-	memcpy(barcode_copy_buf, barcode, sizeof(*barcode)*barcode_len);
-
-	int len;
-	for (len = 1; !is_len_valid(len, barcode, barcode_len); len++) {
-		memcpy(barcode, barcode_copy_buf, sizeof(*barcode)*len);
-	};
+int min_instructions(char *barcode, int barcode_len) {
+	int len = 1;
+	while (!is_len_valid(len, barcode, barcode_len)) len++;
 	return len;
 }
