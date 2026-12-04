@@ -26,5 +26,6 @@ int main() {
 			total_instructions += min_instructions(barcode_buf, barcode_copy_buf);
 		}
 	}
+	fclose(fp);
 	printf("%d\n", total_instructions);
 }
