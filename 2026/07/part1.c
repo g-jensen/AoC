@@ -1,34 +1,10 @@
 // Can't be bothered to do non-recursive version...
 
-#include <stddef.h>
+#include "core.h"
+
 #include <stdio.h>
-#include <sys/mman.h>
-#include <stdlib.h>
+#include <stddef.h>
 #include <string.h>
-
-#define STR_(x) #x
-#define STR(x)  STR_(x)
-
-#define MAX_LABEL_LEN 8
-
-typedef struct {
-	int x;
-	int y;
-} vec2_t;
-
-void* memory_map(size_t len) {
-    return mmap(NULL, len, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
-}
-
-char* read_instructions(FILE* fp, size_t *len) {
-	fseek(fp, 0, SEEK_END);
-	*len = ftell(fp);
-	fseek(fp, 0, SEEK_SET);
-	char *instructions = memory_map(sizeof(*instructions)*(*len));
-	if (fread(instructions, sizeof(*instructions), *len, fp) != (*len)) exit(1);
-	instructions[*len] = '\0';
-	return instructions;
-}
 
 char* find_label_location(char *label, char *instructions, size_t len) {
 	int label_idx = 0;
@@ -82,7 +58,7 @@ vec2_t eval(char *label, char *instructions, size_t len) {
 int main() {
 	FILE *fp = fopen("../inputs/07","r");
 	size_t len;
-	char *instructions = read_instructions(fp, &len);	
+	char *instructions = read_instructions(fp, &len);
 	fclose(fp);
 	vec2_t pos = eval("SHOVEL", instructions, len);
 	printf("%d,%d\n",pos.x,pos.y);
