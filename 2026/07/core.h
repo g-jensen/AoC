@@ -13,4 +13,4 @@ typedef struct {
 	int y;
 } vec2_t;
 
-char* read_instructions(FILE* fp, size_t *len);
+char* read_instructions(FILE* fp, long *len);

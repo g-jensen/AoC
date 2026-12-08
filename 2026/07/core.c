@@ -7,7 +7,7 @@ void* memory_map(size_t len) {
     return mmap(NULL, len, PROT_READ|PROT_WRITE, MAP_PRIVATE|MAP_ANONYMOUS, -1, 0);
 }
 
-char* read_instructions(FILE* fp, size_t *len) {
+char* read_instructions(FILE* fp, long *len) {
 	fseek(fp, 0, SEEK_END);
 	*len = ftell(fp);
 	fseek(fp, 0, SEEK_SET);

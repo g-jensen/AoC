@@ -6,10 +6,10 @@
 #include <stddef.h>
 #include <string.h>
 
-char* find_label_location(char *label, char *instructions, size_t len) {
+char* find_label_location(char *label, char *instructions, long len) {
 	int label_idx = 0;
 	int match = 1;
-	for (size_t i = 0; i < len; i++) {
+	for (long i = 0; i < len; i++) {
 		if (match && label[label_idx] == '\0' && instructions[i] == ' ') {
 			return &instructions[i+4];
 		}
@@ -27,9 +27,9 @@ char* find_label_location(char *label, char *instructions, size_t len) {
 	return NULL;
 }
 
-vec2_t eval(char *label, char *instructions, size_t len);
+vec2_t eval(char *label, char *instructions, long len);
 
-vec2_t eval_location(char *location, char *instructions, size_t len) {
+vec2_t eval_location(char *location, char *instructions, long len) {
 	if (strncmp(location, "at", 2) == 0) {
 		int x,y;
 		sscanf(location+2, "%d,%d", &x, &y);
@@ -50,14 +50,14 @@ vec2_t eval_location(char *location, char *instructions, size_t len) {
 	}
 }
 
-vec2_t eval(char *label, char *instructions, size_t len) {
+vec2_t eval(char *label, char *instructions, long len) {
 	char *location = find_label_location(label, instructions, len);
 	return eval_location(location, instructions, len);
 }
 
 int main() {
 	FILE *fp = fopen("../inputs/07","r");
-	size_t len;
+	long len;
 	char *instructions = read_instructions(fp, &len);
 	fclose(fp);
 	vec2_t pos = eval("SHOVEL", instructions, len);

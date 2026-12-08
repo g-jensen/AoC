@@ -1,0 +1,5 @@
+#!/bin/sh
+gcc -Wall part1.c -o part1
+gcc -lm -Wall part2.c -o part2
+#gcc -Wall core.c part1.c -o part1
+#gcc -Wall core.c part2.c -o part2
