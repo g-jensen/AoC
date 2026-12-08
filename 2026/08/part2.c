@@ -9,7 +9,7 @@ typedef unsigned long long ull;
 char char_at_index(ull i, char *seed) {
 	if (i <= SEED_LEN) return seed[i-1];
 	i -= SEED_LEN;
-	ull n = ceil((sqrt(8*(double)i + 1)-1)/2.0);
+	ull n = ceil((sqrt(8*i + 1)-1)/2.0);
 	return char_at_index(n+(n*(n+1))/2 - i,seed);
 }
 
